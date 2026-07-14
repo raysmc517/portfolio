@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Marketer Portfolio</title>
+  <meta name="description" content="프리랜서 마케터 포트폴리오 - 성과 중심의 1페이지 웹사이트" />
+  <meta property="og:title" content="Freelance Marketer Portfolio" />
+  <meta property="og:description" content="성과 중심 마케팅 포트폴리오로 채용 담당자가 30초 안에 핵심 역량을 파악할 수 있도록 구성했습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="public/images/og-image.png" />
+  <meta name="theme-color" content="#111827" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050816;
+      --surface: rgba(17, 24, 39, 0.9);
+      --surface-soft: rgba(15, 23, 42, 0.75);
+      --surface-2: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #7dd3fc;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 24px 90px rgba(0, 0, 0, 0.35);
+      --shadow-soft: 0 16px 48px rgba(15, 23, 42, 0.22);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #102548 0%, #050816 35%, #03050d 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 10%, rgba(96, 165, 250, 0.16), transparent 18%),
+                  radial-gradient(circle at 80% 15%, rgba(125, 211, 252, 0.1), transparent 20%);
+      pointer-events: none;
+    }
+
+    .page-wrapper {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 140px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 48px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 18px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(8, 12, 24, 0.72);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      gap: 36px;
+      padding: 48px 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5vw, 5rem);
+      margin: 0;
+      letter-spacing: -0.06em;
+      line-height: 0.95;
+      max-width: 720px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 24px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 172px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .button {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #030712;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.25);
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.82);
+    }
+
+    .button:hover,
+    .button-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      display: grid;
+      gap: 36px;
+      padding: 48px 0;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 28px;
+    }
+
+    .career-timeline {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .career-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.12);
+      color: var(--text);
+      font-size: 0.92rem;
+      border: 1px solid rgba(96, 165, 250, 0.14);
+      font-weight: 600;
+    }
+
+    .career-divider {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-chart-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(96, 165, 250, 0.16);
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 24px;
+      min-height: 420px;
+    }
+
+    .hero-chart-title {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .chart-bars {
+      display: grid;
+      gap: 18px;
+    }
+
+    .chart-bar {
+      display: grid;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.5s ease;
+    }
+
+    .bar-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .chart-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    /* Skills grid and cards */
+    .skills-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 18px;
+    }
+
+    .skill-card-title {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .chart-bars.mini .bar-track {
+      height: 12px;
+    }
+
+    .chart-bars.mini .bar-fill {
+      transition: width 0.7s cubic-bezier(.2,.9,.2,1);
+    }
+    .bar-fill.roas-fill {
+      background: linear-gradient(90deg, #34d399, var(--primary));
+    }
+    .bar-fill.campaign-fill {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .bar-fill.revenue-fill {
+      background: linear-gradient(90deg, #8b5cf6, #7dd3fc);
+    }
+
+    .skill-meter {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .skill-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    .skill-row span {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .metric-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.18);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      inset: -30% 0 0 -20%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .metric-number {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+
+    .metric-label {
+      color: var(--text);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    section {
+      margin-top: 72px;
+    }
+
+    section h2 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      letter-spacing: -0.04em;
+    }
+
+    section p.section-description {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .impact-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .impact-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(96, 165, 250, 0.16);
+      border-radius: 28px;
+      padding: 32px;
+      min-height: 192px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease;
+    }
+
+    .impact-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .impact-card strong {
+      display: block;
+      font-size: 2.25rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .impact-card span {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .projects-list {
+      display: grid;
+      gap: 22px;
+    }
+
+    .project-item {
+      background: rgba(10, 16, 30, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.14);
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.28);
+    }
+
+    .project-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 32px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+
+    .project-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .project-summary ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .project-summary ul li {
+      position: relative;
+      padding-left: 24px;
+      line-height: 1.65;
+    }
+
+    .project-summary ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.14);
+      color: var(--text);
+      font-size: 0.95rem;
+      border: 1px solid rgba(96, 165, 250, 0.12);
+    }
+
+    .tag-category {
+      margin-top: 18px;
+    }
+
+    .tag-category h3 {
+      margin-bottom: 14px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .trust-logos {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .logo-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(96, 165, 250, 0.12);
+      border-radius: 22px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(96, 165, 250, 0.24);
+    }
+
+    .testimonial {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.82));
+      border: 1px solid rgba(96, 165, 250, 0.12);
+      border-radius: 28px;
+      padding: 32px;
+      display: grid;
+      gap: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .testimonial p {
+      margin: 0;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .contact-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(96, 165, 250, 0.14);
+      border-radius: 28px;
+      padding: 30px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(96, 165, 250, 0.28);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 16px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      color: var(--accent);
+    }
+
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 16px 20px;
+      background: rgba(5, 8, 22, 0.92);
+      border-top: 1px solid rgba(96, 165, 250, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .sticky-inner {
+      max-width: 1120px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sticky-inner p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page-wrapper {
+        padding-top: 24px;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .hero-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .section-description,
+      .testimonial p,
+      .project-description {
+        font-size: 1rem;
+      }
+
+      .contact-grid {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Freelance Marketer</div>
+    <nav class="nav-links" aria-label="페이지 내비게이션">
+      <a href="#hero">핵심</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#skills">스킬</a>
+      <a href="#trust">신뢰</a>
+      <a href="#contact">연락</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Hero Section -->
+    <section class="section section-hero" id="hero" data-section-name="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p>나는 3년차, 퍼포먼스/콘텐츠 마케팅 전문가입니다.</p>
+        <h1 id="hero-title">퍼포먼스·콘텐츠 마케팅 전문가</h1>
+        <h3 class="hero-subtitle">핵심 성과</h3>
+        <div class="hero-stat-grid" aria-label="핵심 지표">
+          <article class="metric-card mini-chart-card" aria-hidden="false">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div>
+                <p class="metric-number">200%</p>
+                <p class="metric-label">ROAS</p>
+              </div>
+              <div>
+                <p class="metric-number">25</p>
+                <p class="metric-label">캠페인</p>
+              </div>
+              <div>
+                <p class="metric-number">8억</p>
+                <p class="metric-label">연 매출 기여</p>
+              </div>
+            </div>
+
+            <div style="margin-top:18px;">
+              <div class="chart-bars mini">
+                <div class="chart-bar">
+                  <div class="bar-label-row">
+                    <span>ROAS</span>
+                    <span class="bar-value">200%</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill roas-fill" data-width="90%" style="width:0%"></div></div>
+                </div>
+                <div class="chart-bar">
+                  <div class="bar-label-row">
+                    <span>캠페인</span>
+                    <span class="bar-value">25</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill campaign-fill" data-width="70%" style="width:0%"></div></div>
+                </div>
+                <div class="chart-bar">
+                  <div class="bar-label-row">
+                    <span>연 매출</span>
+                    <span class="bar-value">8억</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill revenue-fill" data-width="88%" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="career-timeline">
+          <span class="career-pill">2023 주니어</span>
+          <span class="career-divider">→</span>
+          <span class="career-pill">2024 퍼포먼스 마케터</span>
+          <span class="career-divider">→</span>
+          <span class="career-pill">2025 매니저 + 자문</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#contact">지금 연락하기</a>
+          <a class="button-secondary" href="#projects">포트폴리오 보기</a>
+        </div>
+        <!-- 스킬 미터는 스킬 섹션으로 이동됨 -->
+      </div>
+
+      <!-- 핵심 성과 차트 제거: hero-visual 섹션 삭제 -->
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section section-projects" id="projects" data-section-name="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">대표 프로젝트</h2>
+      <p class="section-description">주요 케이스 스터디를 중심으로 캠페인 목표와 실질 성과를 정리했습니다.</p>
+      <div class="projects-list">
+        <article class="project-item">
+          <div class="project-summary">
+            <div>
+              <h3 class="project-title">이커머스 광고 캠페인 최적화</h3>
+              <p class="project-description">월 광고비 1천만원 규모 캠페인을 운영하며 ROAS 200%를 달성했습니다.</p>
+            </div>
+            <ul>
+              <li>월 광고비 1천만원 집행</li>
+              <li>ROAS 200% 목표 달성</li>
+              <li>매출과 광고 효율을 동시에 개선</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-summary">
+            <div>
+              <h3 class="project-title">스타트업 인스타그램 성장</h3>
+              <p class="project-description">6개월 동안 팔로워 수를 2천명에서 8천명으로 성장시켰습니다.</p>
+            </div>
+            <ul>
+              <li>인스타그램 팔로워 2천 → 8천</li>
+              <li>6개월 동안 성장 가속화</li>
+              <li>브랜드 인지도와 도달 확장</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-summary">
+            <div>
+              <h3 class="project-title">로컬 브랜드 블로그 트래픽 확장</h3>
+              <p class="project-description">4개월 만에 블로그 방문자를 500명에서 3천명으로 증가시켰습니다.</p>
+            </div>
+            <ul>
+              <li>블로그 방문자 500 → 3천</li>
+              <li>4개월 내 트래픽 6배 증가</li>
+              <li>콘텐츠 유입 기반 잠재고객 확대</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills and Tools Section -->
+    <section class="section section-skills" id="skills" data-section-name="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">스킬 &amp; 툴셋</h2>
+      <p class="section-description">퍼포먼스 중심과 데이터 분석 역량, 콘텐츠 실행 능력을 모두 보여주는 스킬셋입니다.</p>
+      <div class="skill-meter" aria-label="스킬 레벨">
+        <div class="skill-row">
+          <span>퍼포먼스 마케팅 <strong>75%</strong></span>
+          <div class="skill-track"><div class="skill-fill" style="width: 75%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span>콘텐츠 마케팅 <strong>70%</strong></span>
+          <div class="skill-track"><div class="skill-fill" style="width: 70%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span>데이터 분석 (GA4) <strong>65%</strong></span>
+          <div class="skill-track"><div class="skill-fill" style="width: 65%"></div></div>
+        </div>
+      </div>
+        <div class="skills-grid">
+          <article class="skill-card metric-card">
+            <h3 class="skill-card-title">퍼포먼스 마케팅</h3>
+            <div class="chart-bars mini">
+              <div class="chart-bar">
+                <div class="bar-label-row">
+                  <span>숙련도</span>
+                  <span class="bar-value">75%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+              </div>
+            </div>
+            <div class="skill-features" style="margin-top:16px;">
+              <div class="tag-list">
+                <span class="tag">광고 캠페인 최적화</span>
+                <span class="tag">전환 퍼널 설계</span>
+                <span class="tag">CRM 자동화</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-card metric-card">
+            <h3 class="skill-card-title">데이터 분석 (GA4)</h3>
+            <div class="chart-bars mini">
+              <div class="chart-bar">
+                <div class="bar-label-row">
+                  <span>숙련도</span>
+                  <span class="bar-value">65%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+              </div>
+            </div>
+            <div class="skill-features" style="margin-top:16px;">
+              <div class="tag-list">
+                <span class="tag">GA4</span>
+                <span class="tag">BigQuery</span>
+                <span class="tag">데이터 시각화</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-card metric-card">
+            <h3 class="skill-card-title">콘텐츠 마케팅</h3>
+            <div class="chart-bars mini">
+              <div class="chart-bar">
+                <div class="bar-label-row">
+                  <span>숙련도</span>
+                  <span class="bar-value">70%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+              </div>
+            </div>
+            <div class="skill-features" style="margin-top:16px;">
+              <div class="tag-list">
+                <span class="tag">콘텐츠 전략</span>
+                <span class="tag">퍼포먼스 카피</span>
+                <span class="tag">랜딩 페이지 제작</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      <div class="tag-category">
+        <h3>툴</h3>
+        <div class="tag-list">
+          <span class="tag">Google Ads</span>
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Notion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section section-trust" id="trust" data-section-name="trust" aria-labelledby="trust-title">
+      <h2 id="trust-title">신뢰 요소</h2>
+      <p class="section-description">협업 브랜드와 추천사를 통해 신뢰감을 즉시 전달합니다.</p>
+      <div class="trust-logos" aria-label="협업 브랜드 로고">
+        <div class="logo-card">브랜드 A</div>
+        <div class="logo-card">브랜드 B</div>
+        <div class="logo-card">브랜드 C</div>
+        <div class="logo-card">브랜드 D</div>
+      </div>
+      <div class="testimonial" aria-label="추천사">
+        <p>“전략적 퍼포먼스 마케팅으로 KPI를 빠르게 회복시켜 주었습니다. 작업의 흐름과 결과가 모두 명확했습니다.”</p>
+        <strong>- 마케팅 팀 리드, 기업 E</strong>
+      </div>
+    </section>
+
+    <!-- Contact and CTA Section -->
+    <section class="section section-contact" id="contact" data-section-name="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">CTA / 연락처</h2>
+      <p class="section-description">빠르게 연결할 수 있는 연락 루트와 이력서 링크를 제공합니다.</p>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>이메일</h3>
+          <a class="contact-link" href="mailto:hello@example.com">hello@example.com</a>
+        </article>
+        <article class="contact-card">
+          <h3>이력서</h3>
+          <a class="contact-link" href="#">이력서 다운로드</a>
+        </article>
+        <article class="contact-card">
+          <h3>미팅 예약</h3>
+          <a class="contact-link" href="#">미팅 예약 링크</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta" aria-label="지속적인 연락 CTA">
+    <div class="sticky-inner">
+      <p>지금 바로 프로젝트 성과를 개선할 준비가 되어 있습니다.</p>
+      <a class="button" href="#contact">연락하기</a>
+    </div>
+  </div>
+
+
+</body>
+</html>

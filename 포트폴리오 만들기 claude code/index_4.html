@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>포트폴리오 | 프리랜서 퍼포먼스 마케터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ==========================================================
+     DESIGN TOKENS
+     참고 테마: Astra — 비즈니스/프리랜서 포트폴리오에 가장 널리
+     쓰이는 워드프레스 테마. 깔끔한 카드형 섹션, 넉넉한 여백,
+     둥근 버튼, 섹션별 톤 구분이 특징.
+     여기서는 섹션마다 다른 파스텔 배경 톤을 적용해 구분감을 줌.
+  ========================================================== */
+  :root{
+    --color-ink:      #1F2937;
+    --color-ink-soft: #374151;
+    --color-muted:    #6B7280;
+    --color-line:     #E5E7EB;
+    --color-signal:   #16A34A; /* 성과/성장 강조 그린 */
+    --color-accent:   #2563EB; /* Astra 스타일 비즈니스 블루 */
+    --color-white:    #FFFFFF;
+
+    /* 섹션별 배경 톤 */
+    --bg-hero:     #FFFFFF;
+    --bg-impact:   #EFF6FF; /* 연한 블루 */
+    --bg-projects: #F0FDF4; /* 연한 그린 */
+    --bg-skills:   #FFFBEB; /* 연한 앰버 */
+    --bg-social:   #F5F3FF; /* 연한 퍼플 */
+    --bg-contact:  #0F172A; /* 다크 네이비 (클로징 포인트) */
+
+    --font-display: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --container: 1120px;
+    --gutter: clamp(20px, 5vw, 64px);
+
+    --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 40px; --s-5: 64px; --s-6: 96px;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg-hero);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{ margin:0; font-family: var(--font-display); color: var(--color-ink); }
+  p{ margin:0; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ margin:0; padding:0; list-style:none; }
+
+  ::selection{ background: var(--color-signal); color: #fff; }
+  :focus-visible{ outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+  .wrap{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--s-2);
+    padding: 4px 12px;
+    background: rgba(37,99,235,0.08);
+    border-radius: 999px;
+  }
+
+  .section-title{
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--s-5);
+  }
+
+  section, header#section-hero{ padding-top: var(--s-6); padding-bottom: var(--s-6); }
+
+  .tnum{ font-variant-numeric: tabular-nums; }
+
+  /* ==========================================================
+     HERO — 흰 배경, 부드러운 그라디언트 블롭으로 포인트
+  ========================================================== */
+  header#section-hero{
+    position: relative;
+    background: var(--bg-hero);
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-5);
+    overflow: hidden;
+  }
+  header#section-hero::before{
+    content:"";
+    position:absolute;
+    top:-120px; right:-120px;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, rgba(37,99,235,0) 70%);
+    border-radius: 50%;
+    pointer-events:none;
+  }
+  header#section-hero::after{
+    content:"";
+    position:absolute;
+    bottom:-140px; left:-100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(22,163,74,0.10) 0%, rgba(22,163,74,0) 70%);
+    border-radius: 50%;
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative;
+    max-width: var(--container);
+    margin:0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .hero-intro{ display:flex; flex-direction: column; gap: var(--s-2); animation: rise .6s ease both; }
+
+  .hero-name{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .hero-name::before{
+    content:"";
+    width: 8px; height:8px;
+    border-radius:50%;
+    background: var(--color-signal);
+    display:inline-block;
+  }
+
+  .hero-tagline{
+    font-size: clamp(32px, 5.5vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+
+  .hero-metrics{
+    display:flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+    animation: rise .6s ease .1s both;
+  }
+  .hero-metric{
+    flex: 1 1 220px;
+    padding: var(--s-3);
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .hero-metric::before{
+    content:"▲ 성과";
+    display:block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--color-signal);
+    margin-bottom: 6px;
+  }
+
+  .hero-cta{ display:flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); animation: rise .6s ease .2s both; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background: var(--color-accent); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,0.25); }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 24px rgba(37,99,235,0.32); }
+  .btn-secondary{ background: var(--color-white); color: var(--color-ink); border-color: var(--color-line); }
+  .btn-secondary:hover{ border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+
+  @keyframes rise{ from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform: translateY(0);} }
+
+  /* ==========================================================
+     IMPACT HIGHLIGHTS — 연한 블루 톤
+  ========================================================== */
+  #section-impact-highlights{ background: var(--bg-impact); }
+  .impact-cards{ display:grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3); }
+  .impact-card{
+    background: var(--color-white);
+    padding: var(--s-4) var(--s-3);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    display:flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .impact-card:hover{ transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,.1); }
+  .impact-icon{
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .impact-number{
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 700;
+    color: var(--color-signal);
+  }
+  .impact-desc{ display:block; font-size: 15px; color: var(--color-ink-soft); max-width: 32ch; }
+
+  /* ==========================================================
+     PROJECTS — 연한 그린 톤, 연도별 카드 타임라인
+  ========================================================== */
+  #section-projects{ background: var(--bg-projects); }
+  .achievement-timeline{ display:flex; flex-direction: column; gap: var(--s-3); }
+  .achievement-year{
+    display:grid;
+    grid-template-columns: 140px 1fr;
+    gap: var(--s-4);
+    padding: var(--s-4);
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+  .achievement-year-head{ display:flex; flex-direction: column; gap: 6px; }
+  .achievement-year-label{ font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--color-ink); }
+  .achievement-year-role{
+    display:inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--color-signal);
+    background: rgba(22,163,74,0.1);
+    padding: 3px 10px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .achievement-items{ display:flex; flex-direction: column; gap: var(--s-3); }
+  .achievement-item{ display:flex; align-items: flex-start; gap: var(--s-3); flex-wrap: wrap; }
+  .achievement-badge{
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: rgba(37,99,235,0.08);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .achievement-desc{ flex: 1 1 320px; color: var(--color-ink-soft); font-size: 15px; }
+
+  /* ==========================================================
+     SKILLS — 연한 앰버 톤
+  ========================================================== */
+  #section-skills{ background: var(--bg-skills); }
+  .skill-bars{ display:flex; flex-direction: column; gap: var(--s-3); margin-bottom: var(--s-4); }
+  .skill-bar{ background: var(--color-white); padding: var(--s-3); border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+  .skill-bar-head{ display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 15px; }
+  .skill-bar-head span:first-child{ color: var(--color-ink-soft); font-weight: 600; }
+  .skill-bar-head span:last-child{ font-family: var(--font-display); color: #D97706; font-size: 15px; font-weight: 700; }
+  .skill-bar-track{ position: relative; height: 8px; border-radius: 999px; background: #FDE68A55; overflow: hidden; }
+  .skill-bar-fill{ height: 100%; border-radius: 999px; background: #D97706; }
+
+  .skill-category{
+    padding: var(--s-3);
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    display:grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--s-3);
+    align-items: start;
+  }
+  .skill-category h3{ font-size: 14px; letter-spacing: .02em; color: var(--color-ink-soft); font-weight: 600; }
+  .skill-tags{ display:flex; flex-wrap: wrap; gap: var(--s-1); }
+  .skill-tags li{
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    background: #FEF3C7;
+    border-radius: 999px;
+    color: #92400E;
+    transition: background .15s ease;
+  }
+  .skill-tags li:hover{ background: #FDE68A; }
+
+  /* ==========================================================
+     SOCIAL PROOF — 연한 퍼플 톤
+  ========================================================== */
+  #section-social-proof{ background: var(--bg-social); }
+  .logo-strip{ display:flex; flex-wrap: wrap; gap: var(--s-3); margin-bottom: var(--s-5); }
+  .logo-placeholder{
+    flex: 1 1 140px;
+    height: 56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--color-white);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .testimonials{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-3); }
+  .testimonial{
+    margin:0;
+    padding: var(--s-3);
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    border-left: 3px solid #7C3AED;
+    display:flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+  .testimonial p{ font-size: 15px; color: var(--color-ink-soft); }
+  .testimonial cite{ font-style: normal; font-size: 13px; font-weight: 600; color: #7C3AED; }
+
+  /* ==========================================================
+     CONTACT — 다크 네이비 (클로징 포인트)
+  ========================================================== */
+  #section-contact{ background: var(--bg-contact); color: #F1F5F9; padding-bottom: var(--s-6); }
+  #section-contact .eyebrow{ color: #93C5FD; background: rgba(147,197,253,0.12); }
+  #section-contact .section-title{ color: #fff; margin-bottom: var(--s-3); }
+  .contact-subtext{ color: rgba(241,245,249,0.7); font-size: 16px; max-width: 48ch; margin-bottom: var(--s-5); }
+  .contact-links{ display:flex; flex-wrap: wrap; gap: var(--s-2); }
+  .contact-links a{
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 22px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .contact-links a:hover{ background: var(--color-accent); border-color: var(--color-accent); }
+
+  /* ==========================================================
+     STICKY CTA BAR
+  ========================================================== */
+  #sticky-cta-bar{
+    position: fixed;
+    left: var(--s-2); right: var(--s-2); bottom: var(--s-2);
+    z-index: 50;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    background: var(--bg-contact);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(15,23,42,.25);
+    max-width: calc(var(--container) - var(--gutter)*2 + 32px);
+    margin: 0 auto;
+  }
+  #sticky-cta-bar span{ font-size: 13px; color: rgba(241,245,249,0.8); display:none; }
+  #sticky-cta-bar a{
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--color-accent);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    margin-left: auto;
+    transition: transform .15s ease;
+  }
+  #sticky-cta-bar a:hover{ transform: translateY(-1px); }
+
+  /* ==========================================================
+     RESPONSIVE
+  ========================================================== */
+  @media (min-width: 640px){ #sticky-cta-bar span{ display:inline; } }
+  @media (min-width: 860px){ .impact-cards{ grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 640px){
+    .achievement-year{ grid-template-columns: 1fr; gap: var(--s-2); }
+    .skill-category{ grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================================
+       [섹션 1] HERO
+       목적: 0~5초 / 이름, 한 줄 포지셔닝, 핵심 지표, 즉시 CTA
+  ============================================= -->
+  <header id="section-hero" data-section="hero">
+    <div class="hero-inner">
+      <div class="hero-intro">
+        <p class="hero-name" data-el="hero-name">[이름] — 3년차 퍼포먼스 마케팅 전문가</p>
+        <h1 class="hero-tagline" data-el="hero-tagline">ROAS 200%, 연 8억원 매출을 만든 퍼포먼스 마케터</h1>
+      </div>
+
+      <div class="hero-metrics" data-el="hero-metrics">
+        <div class="hero-metric tnum" data-el="hero-metric-1">ROAS 200%</div>
+        <div class="hero-metric tnum" data-el="hero-metric-2">연 8억원 매출 기여</div>
+      </div>
+
+      <div class="hero-cta" data-el="hero-cta">
+        <a href="#section-contact" class="btn btn-primary" data-el="hero-cta-contact">[연락하기 버튼]</a>
+        <a href="#" class="btn btn-secondary" data-el="hero-cta-resume">[이력서 다운로드 버튼]</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       [섹션 2] IMPACT HIGHLIGHTS — 블루 톤
+       목적: 5~15초 / 정량 성과 3~4개, 카드 형태
+  ============================================= -->
+  <section id="section-impact-highlights" data-section="impact-highlights">
+    <div class="wrap">
+      <p class="eyebrow">IMPACT</p>
+      <h2 class="section-title" data-el="impact-title">핵심 성과</h2>
+
+      <div class="impact-cards" data-el="impact-card-list">
+        <div class="impact-card" data-el="impact-card-1">
+          <span class="impact-icon" data-el="impact-icon-1">PERFORMANCE</span>
+          <span class="impact-number tnum" data-el="impact-number-1">ROAS 200%</span>
+          <span class="impact-desc" data-el="impact-desc-1">월 광고비 1천만원 규모 이커머스 캠페인에서 달성</span>
+        </div>
+        <div class="impact-card" data-el="impact-card-2">
+          <span class="impact-icon" data-el="impact-icon-2">SCALE</span>
+          <span class="impact-number tnum" data-el="impact-number-2">25개</span>
+          <span class="impact-desc" data-el="impact-desc-2">3년간 기획·운영한 누적 캠페인 수</span>
+        </div>
+        <div class="impact-card" data-el="impact-card-3">
+          <span class="impact-icon" data-el="impact-icon-3">REVENUE</span>
+          <span class="impact-number tnum" data-el="impact-number-3">8억원</span>
+          <span class="impact-desc" data-el="impact-desc-3">연간 매출 기여액</span>
+        </div>
+        <div class="impact-card" data-el="impact-card-4">
+          <span class="impact-icon" data-el="impact-icon-4">GROWTH</span>
+          <span class="impact-number tnum" data-el="impact-number-4">3년</span>
+          <span class="impact-desc" data-el="impact-desc-4">주니어 → 퍼포먼스 마케터 → 매니저 + 자문으로 성장</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       [섹션 3] PROJECTS — 그린 톤, 지난 3년간의 성과 리스트
+       목적: 15~25초 / 연도별 구체적 성과 항목 나열
+  ============================================= -->
+  <section id="section-projects" data-section="projects">
+    <div class="wrap">
+      <p class="eyebrow">TRACK RECORD</p>
+      <h2 class="section-title" data-el="projects-title">3년간의 성장 타임라인</h2>
+
+      <div class="achievement-timeline" data-el="achievement-timeline">
+
+        <div class="achievement-year" id="achievement-year-1" data-el="achievement-year-1">
+          <div class="achievement-year-head">
+            <h3 class="achievement-year-label tnum" data-el="achievement-year-1-label">2025</h3>
+            <span class="achievement-year-role" data-el="achievement-year-1-role">매니저 + 자문</span>
+          </div>
+          <ul class="achievement-items" data-el="achievement-year-1-items">
+            <li class="achievement-item" id="achievement-1-1" data-el="achievement-1-1">
+              <span class="achievement-badge tnum" data-el="achievement-1-1-badge">캠페인 25개</span>
+              <p class="achievement-desc" data-el="achievement-1-1-desc">연간 25개 캠페인을 총괄하며 팀 자문 역할 수행, 연 8억원 매출 기여</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="achievement-year" id="achievement-year-2" data-el="achievement-year-2">
+          <div class="achievement-year-head">
+            <h3 class="achievement-year-label tnum" data-el="achievement-year-2-label">2024</h3>
+            <span class="achievement-year-role" data-el="achievement-year-2-role">퍼포먼스 마케터</span>
+          </div>
+          <ul class="achievement-items" data-el="achievement-year-2-items">
+            <li class="achievement-item" id="achievement-2-1" data-el="achievement-2-1">
+              <span class="achievement-badge tnum" data-el="achievement-2-1-badge">ROAS 200%</span>
+              <p class="achievement-desc" data-el="achievement-2-1-desc">이커머스 브랜드 월 광고비 1천만원 규모 캠페인 운영, ROAS 200% 달성</p>
+            </li>
+            <li class="achievement-item" id="achievement-2-2" data-el="achievement-2-2">
+              <span class="achievement-badge tnum" data-el="achievement-2-2-badge">팔로워 4배 성장</span>
+              <p class="achievement-desc" data-el="achievement-2-2-desc">스타트업 인스타그램 채널 팔로워 2,000명 → 8,000명으로 성장</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="achievement-year" id="achievement-year-3" data-el="achievement-year-3">
+          <div class="achievement-year-head">
+            <h3 class="achievement-year-label tnum" data-el="achievement-year-3-label">2023</h3>
+            <span class="achievement-year-role" data-el="achievement-year-3-role">주니어 마케터</span>
+          </div>
+          <ul class="achievement-items" data-el="achievement-year-3-items">
+            <li class="achievement-item" id="achievement-3-1" data-el="achievement-3-1">
+              <span class="achievement-badge tnum" data-el="achievement-3-1-badge">방문자 6배</span>
+              <p class="achievement-desc" data-el="achievement-3-1-desc">로컬 브랜드 블로그 방문자를 4개월 만에 500명 → 3,000명으로 확대</p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       [섹션 4] SKILLS — 앰버 톤
+       목적: 병행 노출 / 태그 형태, 카테고리 구분
+  ============================================= -->
+  <section id="section-skills" data-section="skills">
+    <div class="wrap">
+      <p class="eyebrow">STACK</p>
+      <h2 class="section-title" data-el="skills-title">보유 역량</h2>
+
+      <div class="skill-bars" data-el="skill-bars">
+        <div class="skill-bar" id="skill-performance" data-el="skill-performance">
+          <div class="skill-bar-head">
+            <span data-el="skill-performance-label">퍼포먼스 마케팅</span>
+            <span class="tnum" data-el="skill-performance-percent">75%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="width:75%" data-el="skill-performance-fill"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar" id="skill-content" data-el="skill-content">
+          <div class="skill-bar-head">
+            <span data-el="skill-content-label">콘텐츠 마케팅</span>
+            <span class="tnum" data-el="skill-content-percent">70%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="width:70%" data-el="skill-content-fill"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar" id="skill-analytics" data-el="skill-analytics">
+          <div class="skill-bar-head">
+            <span data-el="skill-analytics-label">데이터 분석 (GA4)</span>
+            <span class="tnum" data-el="skill-analytics-percent">65%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="width:65%" data-el="skill-analytics-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category" id="skills-tools" data-el="skills-tools">
+        <h3 data-el="skills-tools-title">사용 툴</h3>
+        <ul class="skill-tags" data-el="skills-tools-tags">
+          <li data-el="skill-tag">[태그]</li>
+          <li data-el="skill-tag">[태그]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       [섹션 5] SOCIAL PROOF — 퍼플 톤
+  ============================================= -->
+  <section id="section-social-proof" data-section="social-proof">
+    <div class="wrap">
+      <p class="eyebrow">TRUSTED BY</p>
+      <h2 class="section-title" data-el="social-proof-title">[신뢰 요소 섹션 제목]</h2>
+
+      <div class="logo-strip" data-el="logo-strip">
+        <div class="logo-placeholder" data-el="logo-1">LOGO</div>
+        <div class="logo-placeholder" data-el="logo-2">LOGO</div>
+        <div class="logo-placeholder" data-el="logo-3">LOGO</div>
+      </div>
+
+      <div class="testimonials" data-el="testimonials">
+        <blockquote class="testimonial" data-el="testimonial-1">
+          <p data-el="testimonial-1-quote">[추천사 인용문]</p>
+          <cite data-el="testimonial-1-author">[추천인 이름 / 직함]</cite>
+        </blockquote>
+        <blockquote class="testimonial" data-el="testimonial-2">
+          <p data-el="testimonial-2-quote">[추천사 인용문]</p>
+          <cite data-el="testimonial-2-author">[추천인 이름 / 직함]</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       [섹션 6] CONTACT / CTA — 다크 네이비 (클로징)
+  ============================================= -->
+  <section id="section-contact" data-section="contact">
+    <div class="wrap">
+      <p class="eyebrow">LET'S TALK</p>
+      <h2 class="section-title" data-el="contact-title">[연락하기 섹션 제목]</h2>
+      <p class="contact-subtext" data-el="contact-subtext">[짧은 유도 문구]</p>
+
+      <div class="contact-links" data-el="contact-links">
+        <a href="mailto:" data-el="contact-email">[이메일]</a>
+        <a href="#" data-el="contact-resume">[이력서 다운로드]</a>
+        <a href="#" data-el="contact-calendar">[미팅 예약 링크]</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       [고정 요소] STICKY CTA BAR
+  ============================================= -->
+  <div id="sticky-cta-bar" data-section="sticky-cta-bar">
+    <span data-el="sticky-cta-text">[짧은 유도 문구]</span>
+    <a href="#section-contact" data-el="sticky-cta-button">[연락하기]</a>
+  </div>
+
+</body>
+</html>
